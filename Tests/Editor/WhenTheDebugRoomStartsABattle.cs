@@ -35,9 +35,9 @@ namespace RPGFramework.ModuleRouter.Tests
         }
 
         [Test]
-        public void ThenTheBattleReplacesTheRoom()
+        public void ThenTheBattleTakesTheRoomsPlace()
         {
-            Assert.AreEqual(ModuleChangeKind.Replace, m_Start.Kind);
+            Assert.AreEqual(ModuleChangeKind.Clear, m_Start.Kind);
             Assert.AreEqual(BattleConstants.MODULE_ID, m_Start.ModuleId);
         }
 

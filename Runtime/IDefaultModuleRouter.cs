@@ -11,9 +11,10 @@ namespace RPGFramework.ModuleRouter
     public interface IDefaultModuleRouter : IModuleRouter
     {
         /// <summary>
-        /// A battle replacing the module on top, from the <c>BattleArgs</c> the module stored: the music playing paused for
-        /// the place to resume and the battle music started, the battle's own cover over the route's, and, as it ends,
-        /// back to the place the player is in, Core's <c>ICurrentModuleStore</c>, as a field's battle goes back to it.
+        /// A battle in place of every module loaded, from the <c>BattleArgs</c> the module stored — a module over the place
+        /// the player is in ends with that place — the music playing paused for the place to resume and the battle music
+        /// started, the battle's own cover over the route's, and, as it ends, back to the place the player is in, Core's
+        /// <c>ICurrentModuleStore</c>, as a field's battle goes back to it.
         /// </summary>
         ModuleChange StartBattle();
     }

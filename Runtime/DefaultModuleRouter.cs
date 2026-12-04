@@ -147,6 +147,9 @@ namespace RPGFramework.ModuleRouter
                 case MenuOutcomes.PLAYTHROUGH:
                     change = Take(m_Config.Playthrough, ModuleChange.Clear(m_CurrentModuleStore.ModuleId));
                     break;
+                case MenuOutcomes.START_BATTLE:
+                    change = StartBattle(m_CurrentModuleStore.ModuleId);
+                    break;
 #if ENABLE_RPG_FRAMEWORK_DEBUG
                 case DebugMenuOutcomes.DEBUG_ROOM:
                     change = EnterDebugRoom(ModuleChange.Replace(DebugRoomConstants.MODULE_ID));
@@ -251,7 +254,8 @@ namespace RPGFramework.ModuleRouter
 
         // Every battle starts here, and goes back to returnModuleId as it ends: the place the player is in, Core's current
         // module, so one asked for over a place, from a menu say, goes back to that place too; or the debug room, which is
-        // not a place. The battle's own cover, if it names one, over the route's.
+        // not a place. The battle's own cover, if it names one, over the route's. A Clear, so a battle from a module over
+        // the place ends that place too, rather than running over it frozen.
         private ModuleChange StartBattle(byte returnModuleId)
         {
             m_ReturnModuleId = returnModuleId;
@@ -259,7 +263,7 @@ namespace RPGFramework.ModuleRouter
             StartBattleMusic();
 
             RouteTransition route  = m_Config.BattleStarting;
-            ModuleChange    change = route.Apply(ModuleChange.Replace(BattleConstants.MODULE_ID));
+            ModuleChange    change = route.Apply(ModuleChange.Clear(BattleConstants.MODULE_ID));
             ulong           cover  = m_BattleArgsStore.Args.Transition;
 
             if (cover != 0)

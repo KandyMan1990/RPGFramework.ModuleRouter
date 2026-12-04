@@ -16,16 +16,16 @@ installer does.
 | --- | --- | --- |
 | Field | `FieldOutcomes.OPEN_MENU` | the menu opens over the field, which stays loaded and frozen |
 | Menu | `MenuOutcomes.CLOSED` | the menu closes, and whatever it opened over resumes |
-| Field | `FieldOutcomes.START_BATTLE` | the battle replaces the field, after the music is handed over (below) |
-| Battle | `BattleOutcomes.FINISHED`, won or escaped | the field it replaced comes back, carrying on from where it was |
+| Field | `FieldOutcomes.START_BATTLE` | the battle takes the field's place, after the music is handed over (below) |
+| Menu | `MenuOutcomes.START_BATTLE` | the battle takes the place of the menu and the field under it, as from the field: an item's effect stored the `BattleArgs` |
+| Battle | `BattleOutcomes.FINISHED`, won or escaped | the field it took the place of comes back, carrying on from where it was |
 | Battle | `BattleOutcomes.FINISHED`, lost or out of time | the game-over field — `IGameOverFieldStore`'s — entered afresh, unless the battle mode allows it (below), when the field comes back as after a win |
 | Field | `FieldOutcomes.GAME_OVER` | everything is cleared, and the menu is entered at its title, `MenuIds.Begin` |
 | Menu | `MenuOutcomes.PLAYTHROUGH` | everything is cleared, and the playthrough's module — `ICurrentModuleStore` — is entered afresh |
 
 Any other outcome throws, naming the module and the outcome, so a route nobody wrote is found on its first use.
 
-The menu starts no battle, and nothing comes between a battle and the place it returns to — no naming or tutorial
-screen. After a game over the title is the only way on: the battle cannot be tried again, nor play carried on from a
+Nothing comes between a battle and the place it returns to — no naming or tutorial screen. After a game over the title is the only way on: the battle cannot be tried again, nor play carried on from a
 checkpoint.
 
 **The debug room's routes**, compiled only with `ENABLE_RPG_FRAMEWORK_DEBUG` (the Debug Room package), take Core's own
@@ -37,7 +37,7 @@ transitions and add nothing to your config:
 | Field | `DebugFieldOutcomes.DEBUG_ROOM` | the music stops, and everything is cleared and the room entered, the playthrough carrying on |
 | Debug room | `DebugRoomOutcomes.CLOSED` | the menu replaces the room, at its title |
 | Debug room | `DebugRoomOutcomes.FIELD` | everything is cleared and the field is entered afresh, as a playthrough begins |
-| Debug room | `DebugRoomOutcomes.BATTLE` | the battle replaces the room, as from the field, and comes back to it |
+| Debug room | `DebugRoomOutcomes.BATTLE` | the battle takes the room's place, as from the field, and comes back to it |
 | Debug room | `DebugRoomOutcomes.SCENARIO` | everything is cleared and the module the scenario was saved in entered afresh, as a playthrough begins |
 
 **The music as a battle begins.** While the field is still on screen, the router pauses the music playing and starts
@@ -105,7 +105,9 @@ public sealed class GameModuleRouter : IModuleRouter
 
 **A battle from a module of your own** goes through `StartBattle`, as the field's does: store the `BattleArgs` first,
 and the music is handed over, the battle's own cover used, and the battle comes back, as it ends, to the place the
-player is in — Core's `ICurrentModuleStore`, which a module that is a place writes on entering.
+player is in — Core's `ICurrentModuleStore`, which a module that is a place writes on entering. The battle is a
+`Clear`, so every module loaded ends with it: a module of yours open over the place, as the menu is, ends with the
+place, which the battle enters again with `ModuleEntries.RETURN`.
 
 A route answers with a `ModuleChange`:
 
