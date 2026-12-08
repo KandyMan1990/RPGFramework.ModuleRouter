@@ -1,0 +1,19 @@
+{
+    "name": "RPGFramework.ModuleRouter.Editor",
+    "rootNamespace": "RPGFramework.ModuleRouter.Editor",
+    "references": [
+        "RPGFramework.Core.Editor",
+        "RPGFramework.ModuleRouter"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
