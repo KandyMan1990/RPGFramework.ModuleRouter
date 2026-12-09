@@ -1,5 +1,4 @@
 using RPGFramework.Battle.SharedTypes;
-using RPGFramework.Battle.SharedTypes.Constants;
 using RPGFramework.Battle.SharedTypes.Stores;
 using RPGFramework.Core.SharedTypes;
 using RPGFramework.Core.Store;
