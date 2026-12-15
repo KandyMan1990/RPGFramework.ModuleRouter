@@ -52,7 +52,7 @@ out in a battle, the router takes it off the screen (`ICountdownStore`), whether
 `IBattleCompleteStateStore`'s, which the field's scripts read too.
 
 **Transitions and the music on the way out are yours to set.** Bind a **Module Router Config** (Create > RPG
-Framework > Module Router Config) as `IModuleRouterConfig`. For each route — the menu opening and closing, a battle
+Framework > Module Router Config, or Core's Game Data window, its System tab) as `IModuleRouterConfig`. For each route — the menu opening and closing, a battle
 starting and ending, a defeat, a game over, a playthrough — it holds the transition that covers the screen and the one
 that reveals it, either left empty for your Transition Config's defaults, and whether the music fades out as the cover
 starts: not at all, over the cover, or over seconds of its own, which can run on past the reveal. Core carries the
