@@ -23,7 +23,7 @@ installer does.
 | Field | `FieldOutcomes.GAME_OVER` | everything is cleared, and the menu is entered at its title, `MenuIds.Begin` |
 | Menu | `MenuOutcomes.PLAYTHROUGH` | everything is cleared, and the playthrough's module — `ICurrentModuleStore` — is entered afresh |
 
-Any other outcome throws, naming the module and the outcome, so a route nobody wrote is found on its first use.
+Any other outcome throws in the editor, naming the module and the outcome, so a route nobody wrote is found on its first use. A player takes each module's last route instead — a battle finishing, a game over, a battle from the menu — as only a game's own router handing on something the framework never reports could reach it.
 
 Nothing comes between a battle and the place it returns to — no naming or tutorial screen. After a game over the title is the only way on: the battle cannot be tried again, nor play carried on from a
 checkpoint.

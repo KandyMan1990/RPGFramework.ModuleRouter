@@ -1,4 +1,6 @@
+#if UNITY_EDITOR
 using System;
+#endif
 using RPGFramework.Audio;
 using RPGFramework.Audio.Music;
 using RPGFramework.Battle.SharedTypes;
@@ -92,16 +94,21 @@ namespace RPGFramework.ModuleRouter
                 case MenuConstants.MODULE_ID:
                     change = RouteFromMenu(outcome);
                     break;
-                case BattleConstants.MODULE_ID:
-                    change = RouteFromBattle(outcome);
-                    break;
 #if ENABLE_RPG_FRAMEWORK_DEBUG
                 case DebugRoomConstants.MODULE_ID:
                     change = RouteFromDebugRoom(outcome);
                     break;
 #endif
+                case BattleConstants.MODULE_ID:
+#if !UNITY_EDITOR
+                default:
+#endif
+                    change = RouteFromBattle(outcome);
+                    break;
+#if UNITY_EDITOR
                 default:
                     throw NoRoute(moduleId, outcome);
+#endif
             }
 
             return change;
@@ -119,17 +126,22 @@ namespace RPGFramework.ModuleRouter
                 case FieldOutcomes.START_BATTLE:
                     change = StartBattle(m_CurrentModuleStore.ModuleId);
                     break;
-                case FieldOutcomes.GAME_OVER:
-                    m_MenuArgsStore.Set(new MenuArgs(MenuIds.Begin));
-                    change = Take(m_Config.GameOver, ModuleChange.Clear(MenuConstants.MODULE_ID));
-                    break;
 #if ENABLE_RPG_FRAMEWORK_DEBUG
                 case DebugFieldOutcomes.DEBUG_ROOM:
                     change = EnterDebugRoom(ModuleChange.Clear(DebugRoomConstants.MODULE_ID));
                     break;
 #endif
+                case FieldOutcomes.GAME_OVER:
+#if !UNITY_EDITOR
+                default:
+#endif
+                    m_MenuArgsStore.Set(new MenuArgs(MenuIds.Begin));
+                    change = Take(m_Config.GameOver, ModuleChange.Clear(MenuConstants.MODULE_ID));
+                    break;
+#if UNITY_EDITOR
                 default:
                     throw NoRoute(FieldConstants.MODULE_ID, outcome);
+#endif
             }
 
             return change;
@@ -147,16 +159,21 @@ namespace RPGFramework.ModuleRouter
                 case MenuOutcomes.PLAYTHROUGH:
                     change = Take(m_Config.Playthrough, ModuleChange.Clear(m_CurrentModuleStore.ModuleId));
                     break;
-                case MenuOutcomes.START_BATTLE:
-                    change = StartBattle(m_CurrentModuleStore.ModuleId);
-                    break;
 #if ENABLE_RPG_FRAMEWORK_DEBUG
                 case DebugMenuOutcomes.DEBUG_ROOM:
                     change = EnterDebugRoom(ModuleChange.Replace(DebugRoomConstants.MODULE_ID));
                     break;
 #endif
+                case MenuOutcomes.START_BATTLE:
+#if !UNITY_EDITOR
+                default:
+#endif
+                    change = StartBattle(m_CurrentModuleStore.ModuleId);
+                    break;
+#if UNITY_EDITOR
                 default:
                     throw NoRoute(MenuConstants.MODULE_ID, outcome);
+#endif
             }
 
             return change;
@@ -164,10 +181,12 @@ namespace RPGFramework.ModuleRouter
 
         private ModuleChange RouteFromBattle(byte outcome)
         {
+#if UNITY_EDITOR
             if (outcome != BattleOutcomes.FINISHED)
             {
                 throw NoRoute(BattleConstants.MODULE_ID, outcome);
             }
+#endif
 
             ModuleChange change;
 
@@ -207,10 +226,15 @@ namespace RPGFramework.ModuleRouter
                     change = StartBattle(DebugRoomConstants.MODULE_ID);
                     break;
                 case DebugRoomOutcomes.SCENARIO:
+#if !UNITY_EDITOR
+                default:
+#endif
                     change = Take(m_Config.Playthrough, ModuleChange.Clear(m_CurrentModuleStore.ModuleId));
                     break;
+#if UNITY_EDITOR
                 default:
                     throw NoRoute(DebugRoomConstants.MODULE_ID, outcome);
+#endif
             }
 
             return change;
@@ -320,11 +344,13 @@ namespace RPGFramework.ModuleRouter
             }
         }
 
+#if UNITY_EDITOR
         private static InvalidOperationException NoRoute(byte moduleId, byte outcome)
         {
             InvalidOperationException exception = new InvalidOperationException($"{nameof(DefaultModuleRouter)}::{nameof(Route)} No route from module [{moduleId}] for outcome [{outcome}]");
 
             return exception;
         }
+#endif
     }
 }
